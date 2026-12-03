@@ -40,3 +40,17 @@ test('never on the site', () => {
        /abelparayil\.co\b/, /simple-proxy/i, /100DaysOfCode/i, /medicshift\.(com|io|app)/i, /\d[\d,]* PRs?\b/])
     assert.doesNotMatch(text, bad, `found ${bad}`);
 });
+
+// --- Task 2 ---
+test('hero + contact links', () => {
+  assert.match(html, /<h1[^>]*>Abel Abraham<\/h1>/);
+  for (const h of ['/Abel_Abraham_Resume.pdf', 'https://github.com/abelparayil',
+       'https://www.linkedin.com/in/abel-abraham-b93b61142/', 'mailto:abelabr321@gmail.com'])
+    assert.ok(html.includes(`href="${h}"`), h);
+  assert.ok(existsSync('dist/Abel_Abraham_Resume.pdf'));
+});
+
+test('external links are safe', () => {
+  for (const a of html.match(/<a [^>]*target="_blank"[^>]*>/g) ?? [])
+    assert.match(a, /rel="noopener noreferrer"/);
+});

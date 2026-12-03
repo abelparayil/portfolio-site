@@ -1,0 +1,59 @@
+---
+import { profile } from '../data/profile';
+import ExternalLink from './ExternalLink.astro';
+
+const { resume, github, linkedin, email } = profile.links;
+---
+<header class="hero">
+  <h1>{profile.name}</h1>
+  <p class="tagline">{profile.tagline}</p>
+  <nav class="actions" aria-label="Contact and resume">
+    <ExternalLink link={resume} class="btn btn-primary" download>Download resume</ExternalLink>
+    <ExternalLink link={github} class="btn" />
+    <ExternalLink link={linkedin} class="btn" />
+    <ExternalLink link={email} class="btn" />
+  </nav>
+</header>
+
+<style>
+  .hero {
+    padding-block: var(--space-5) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 3.6rem);
+  }
+  .tagline {
+    margin-top: var(--space-2);
+    max-width: 34rem;
+    font-size: 1.1rem;
+    color: var(--text-soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--space-3);
+  }
+  .actions :global(.btn) {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--text);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .actions :global(.btn:hover) {
+    background: var(--surface);
+  }
+  .actions :global(.btn-primary) {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border-color: var(--button-bg);
+  }
+  .actions :global(.btn-primary:hover) {
+    background: var(--button-bg);
+    opacity: 0.88;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { profile } from '../data/profile';
+import ExternalLink from './ExternalLink.astro';
+
+const { resume, github, linkedin, email } = profile.links;
+const year = new Date().getFullYear();
+---
+<footer class="footer" id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead">
+    I'm open to full-time software engineering roles. The quickest way to reach me is
+    <ExternalLink link={email}>email</ExternalLink>.
+  </p>
+  <ul class="links">
+    <li><ExternalLink link={email} /></li>
+    <li><ExternalLink link={linkedin} /></li>
+    <li><ExternalLink link={github} /></li>
+    <li><ExternalLink link={resume} download>Resume (PDF)</ExternalLink></li>
+  </ul>
+  <p class="copy">© {year} {profile.name}</p>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  h2 { font-size: 1.8rem; }
+  .lead { margin-top: var(--space-1); color: var(--text-soft); }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+  .copy { margin-top: var(--space-4); font-size: 0.85rem; color: var(--muted); }
+</style>
