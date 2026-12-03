@@ -1,0 +1,39 @@
+/* Editorial & calm. Light is the default; dark mirrors it with the same restraint. */
+:root {
+  --bg: #faf9f7;
+  --surface: #f3f1ed;
+  --text: #1a1a1a;
+  --text-soft: #4a4844;
+  --muted: #9a958d;
+  --line: #e6e3de;
+  --button-bg: #1a1a1a;
+  --button-text: #faf9f7;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 720px;
+  --gutter: 20px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --radius: 6px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1c1b1a;
+    --text: #ecebe8;
+    --text-soft: #c4c1bb;
+    --muted: #a5a097;
+    --line: #2c2b29;
+    --button-bg: #ecebe8;
+    --button-text: #141413;
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, globSync } from 'node:fs';
+
+// --- helpers: everything is checked against the built site in dist/ ---
+const html = readFileSync('dist/index.html', 'utf8');
+
+const text = html
+  .replace(/<head[\s\S]*?<\/head>/gi, ' ')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/\s+/g, ' ');
+
+const css = [
+  ...globSync('dist/**/*.css').map((f) => readFileSync(f, 'utf8')),
+  ...[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]),
+].join('\n');
+
+// --- Task 1 ---
+test('head', () => {
+  assert.match(html, /<title>Abel Abraham — Full-stack engineer<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{50,160}"/);
+  assert.match(html, /<html lang="en"/);
+});
+
+test('zero client JS', () => assert.equal(globSync('dist/**/*.js').length, 0));
+
+test('tokens', () => {
+  for (const v of ['#faf9f7', '#1a1a1a', '#e6e3de', '#9a958d']) assert.ok(css.includes(v), v);
+  assert.match(css, /prefers-color-scheme:\s*dark/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /overflow-wrap:\s*anywhere/);
+});
+
+test('never on the site', () => {
+  for (const bad of [/PHONE_REMOVED/, /PPLIO \d{2,}/, /#\d{3}\b/, /dev\.azure\.com/, /@pplio\.com/,
+       /abelparayil\.co\b/, /simple-proxy/i, /100DaysOfCode/i, /medicshift\.(com|io|app)/i, /\d[\d,]* PRs?\b/])
+    assert.doesNotMatch(text, bad, `found ${bad}`);
+});
