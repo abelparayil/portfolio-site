@@ -54,3 +54,15 @@ test('external links are safe', () => {
   for (const a of html.match(/<a [^>]*target="_blank"[^>]*>/g) ?? [])
     assert.match(a, /rel="noopener noreferrer"/);
 });
+
+// --- Task 3 ---
+test('PPLIO experience', () => {
+  assert.match(text, /Associate Full Stack Developer/);
+  assert.match(text, /Aug 2024 – Present/);
+  for (const t of ['Workspace migration & import', 'Workflow automation engine', 'Time claims',
+       'Self-serve lifecycle', 'Performance & platform']) assert.ok(text.includes(t), t);
+  for (const t of ['Jira', 'ClickUp', 'Linear', 'Zoho', 'YouTrack', 'SignalR', 'Entra ID', 'Manifest V3']) assert.ok(text.includes(t), t);
+  for (const r of ['MSSQL-Statistics-Aggregator', 'PPLIO-API-Request-Creator',
+       'PPLIO-API-Payload-Decoder-Verifier', 'PPLIO-Encrypted-Storage-Data-Decryptor'])
+    assert.ok(html.includes(`https://abelparayil.github.io/${r}/`), r);
+});

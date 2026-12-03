@@ -4,6 +4,22 @@ export interface Link {
   external?: boolean;
 }
 
+export interface Highlight {
+  title: string;
+  body: string;
+}
+
+export interface Role {
+  company: string;
+  title: string;
+  period: string;
+  location: string;
+  intro: string;
+  highlights: Highlight[];
+  foundations: string[];
+  tools: { blurb: string; items: Link[] };
+}
+
 export interface Profile {
   name: string;
   tagline: string;

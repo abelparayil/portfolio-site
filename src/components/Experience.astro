@@ -1,0 +1,88 @@
+---
+import { pplio } from '../data/experience';
+import Section from './Section.astro';
+import ExternalLink from './ExternalLink.astro';
+---
+<Section id="experience" label="Experience">
+  <div class="role">
+    <h3>{pplio.company}</h3>
+    <p class="meta">
+      <span>{pplio.title}</span>
+      <span aria-hidden="true">·</span>
+      <span>{pplio.period}</span>
+      <span aria-hidden="true">·</span>
+      <span>{pplio.location}</span>
+    </p>
+  </div>
+  <p class="intro">{pplio.intro}</p>
+
+  <dl class="highlights">
+    {pplio.highlights.map((h) => (
+      <div class="highlight">
+        <dt>{h.title}</dt>
+        <dd>{h.body}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <h4 class="sub">Foundations</h4>
+  <ul class="foundations">
+    {pplio.foundations.map((f) => <li>{f}</li>)}
+  </ul>
+
+  <div class="tools">
+    <h4 class="sub">Internal developer tooling</h4>
+    <p>{pplio.tools.blurb}</p>
+    <ul>
+      {pplio.tools.items.map((t) => <li><ExternalLink link={t} /></li>)}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  h3 { font-size: 1.7rem; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    margin-top: 0.25rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+  .intro { margin-top: var(--space-2); color: var(--text-soft); }
+  .highlights { margin: var(--space-3) 0 0; }
+  .highlight + .highlight { margin-top: var(--space-2); }
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  dd { margin: 0.2rem 0 0; color: var(--text-soft); }
+  .sub {
+    margin-top: var(--space-4);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foundations { margin-top: var(--space-1); color: var(--text-soft); }
+  .foundations li + li { margin-top: 0.2rem; }
+  .tools {
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .tools .sub { margin-top: 0; }
+  .tools p { margin-top: 0.3rem; color: var(--text-soft); }
+  .tools ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+  }
+</style>

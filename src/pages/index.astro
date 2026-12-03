@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Footer from '../components/Footer.astro';
+import Experience from '../components/Experience.astro';
 
 const title = 'Abel Abraham — Full-stack engineer';
 const description =
@@ -10,7 +11,9 @@ const description =
 <Base title={title} description={description}>
   <div class="wrap">
     <Hero />
-    <main></main>
+    <main>
+      <Experience />
+    </main>
     <Footer />
   </div>
 </Base>
