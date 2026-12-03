@@ -31,6 +31,26 @@ export interface Venture {
   screenshots?: { src: string; alt: string }[];
 }
 
+export interface Project {
+  name: string;
+  summary: string;
+  stack: string[];
+  repo: Link;
+  demo?: Link;
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
+export interface School {
+  school: string;
+  degree: string;
+  period: string;
+  place: string;
+}
+
 export interface Profile {
   name: string;
   tagline: string;

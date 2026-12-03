@@ -1,4 +1,19 @@
-import type { Venture } from './types';
+import type { Project, Venture } from './types';
+
+export const otherProjects: Project[] = [
+  {
+    name: 'E-commerce app',
+    summary: 'Full-stack store with auth, product browsing and a persistent cart.',
+    stack: ['Next.js', 'TypeScript', 'Redux', 'Express', 'Prisma', 'PostgreSQL (Neon)'],
+    repo: { label: 'Code', href: 'https://github.com/abelparayil/e-commerce-assignment', external: true },
+  },
+  {
+    name: 'Text-with-chai',
+    summary: 'Real-time chat with one-on-one and group conversations.',
+    stack: ['React', 'Chakra UI', 'Node.js', 'Express', 'MongoDB', 'Socket.io'],
+    repo: { label: 'Code', href: 'https://github.com/abelparayil/Text-with-chai', external: true },
+  },
+];
 
 // To add a public link or screenshots later, set `link` / `screenshots` here —
 // the Relo section renders them automatically when present.

@@ -1,0 +1,43 @@
+---
+import { skillGroups, education } from '../data/skills';
+import Section from './Section.astro';
+---
+<Section id="skills" label="Skills">
+  <dl class="skills">
+    {skillGroups.map((g) => (
+      <div class="row">
+        <dt>{g.label}</dt>
+        <dd>{g.items.join(' · ')}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<Section id="education" label="Education">
+  <ul class="schools">
+    {education.map((e) => (
+      <li>
+        <h3>{e.school}</h3>
+        <p>{e.degree}</p>
+        <p class="meta">{e.period} · {e.place}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .skills { margin: 0; }
+  .row { display: grid; gap: 0.1rem 1.5rem; }
+  .row + .row { margin-top: var(--space-2); }
+  @media (min-width: 640px) {
+    .row { grid-template-columns: 11rem 1fr; }
+  }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--text-soft); }
+
+  .schools { list-style: none; padding: 0; }
+  .schools li + li { margin-top: var(--space-3); }
+  h3 { font-size: 1.25rem; }
+  .schools p { color: var(--text-soft); }
+  .meta { font-size: 0.9rem; color: var(--muted) !important; }
+</style>

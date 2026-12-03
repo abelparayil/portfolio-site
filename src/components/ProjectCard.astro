@@ -1,0 +1,34 @@
+---
+import type { Project } from '../data/types';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+<article class="card">
+  <h3>{project.name}</h3>
+  <p class="summary">{project.summary}</p>
+  <p class="stack">{project.stack.join(' · ')}</p>
+  <p class="links">
+    <ExternalLink link={project.repo}>Code<span class="sr-only"> for {project.name}</span></ExternalLink>
+    {project.demo && <ExternalLink link={project.demo}>Live demo<span class="sr-only"> of {project.name}</span></ExternalLink>}
+  </p>
+</article>
+
+<style>
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  h3 { font-size: 1.25rem; }
+  .summary { color: var(--text-soft); }
+  .stack { font-size: 0.85rem; color: var(--muted); }
+  .links { display: flex; gap: 1rem; margin-top: auto; padding-top: 0.3rem; font-size: 0.92rem; }
+</style>
