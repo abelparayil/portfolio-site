@@ -2,6 +2,9 @@
 import { relo } from '../data/projects';
 import Section from './Section.astro';
 import ExternalLink from './ExternalLink.astro';
+
+const diagramLabel =
+  'Relo architecture: web app, admin console and Expo mobile app call a NestJS CQRS API backed by PostgreSQL, with Sentry and Pino for observability';
 ---
 <Section id="building" label="Currently building">
   <div class="head">
@@ -13,8 +16,9 @@ import ExternalLink from './ExternalLink.astro';
 
   <figure class="diagram">
     <svg
+      class="wide"
       role="img"
-      aria-label="Relo architecture: web app, admin console and Expo mobile app call a NestJS CQRS API backed by PostgreSQL, with Sentry and Pino for observability"
+      aria-label={diagramLabel}
       viewBox="0 0 640 230"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -48,6 +52,36 @@ import ExternalLink from './ExternalLink.astro';
         <path d="M180,188 L243,130" />
         <path d="M415,105 L478,62" />
         <path d="M415,125 L478,168" />
+      </g>
+    </svg>
+
+    <!-- Stacked version for phones, where the wide one's labels get too small to read. -->
+    <svg class="narrow" role="img" aria-label={diagramLabel} viewBox="0 0 340 294" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+        </marker>
+      </defs>
+      <g class="box">
+        <rect x="10" y="10" width="320" height="64" rx="6" />
+        <rect x="85" y="110" width="170" height="64" rx="6" />
+        <rect x="10" y="220" width="150" height="64" rx="6" />
+        <rect x="180" y="220" width="150" height="64" rx="6" />
+      </g>
+      <g class="t">
+        <text x="170" y="38">Web app · Admin console</text>
+        <text x="170" y="60">Mobile app (Expo)</text>
+        <text x="170" y="138">API</text>
+        <text x="170" y="160" class="s">NestJS · CQRS</text>
+        <text x="85" y="248">PostgreSQL</text>
+        <text x="85" y="270" class="s">multi-tenant</text>
+        <text x="255" y="248">Sentry · Pino</text>
+        <text x="255" y="270" class="s">observability</text>
+      </g>
+      <g class="lines" marker-end="url(#arrow-v)">
+        <path d="M170,74 L170,107" />
+        <path d="M140,174 L92,217" />
+        <path d="M200,174 L248,217" />
       </g>
     </svg>
     <figcaption>How the pieces fit together</figcaption>
@@ -91,6 +125,11 @@ import ExternalLink from './ExternalLink.astro';
 
   .diagram { margin: var(--space-3) 0 0; color: var(--text); }
   .diagram svg { width: 100%; }
+  .diagram .narrow { display: none; max-width: 360px; margin-inline: auto; }
+  @media (max-width: 560px) {
+    .diagram .wide { display: none; }
+    .diagram .narrow { display: block; }
+  }
   .diagram .box rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
   .diagram .t text {
     fill: var(--text);

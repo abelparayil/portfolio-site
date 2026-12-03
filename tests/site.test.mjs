@@ -29,7 +29,7 @@ test('head', () => {
 test('zero client JS', () => assert.equal(globSync('dist/**/*.js').length, 0));
 
 test('tokens', () => {
-  for (const v of ['#faf9f7', '#1a1a1a', '#e6e3de', '#9a958d']) assert.ok(css.includes(v), v);
+  for (const v of ['#faf9f7', '#1a1a1a', '#e6e3de', '#6f6a62']) assert.ok(css.includes(v), v);
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
@@ -88,4 +88,34 @@ test('projects, skills, education + order', () => {
   const order = ['Experience', 'Currently building', 'More projects', 'Skills', 'Education', 'Get in touch'];
   const idx = order.map((s) => text.indexOf(s));
   assert.ok(idx.every((v, k) => v > -1 && (k === 0 || v > idx[k - 1])), JSON.stringify(idx));
+});
+
+// --- Task 6 ---
+test('share + crawl metadata', () => {
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png"/);
+  assert.match(html, /<meta property="og:title"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /<link rel="icon"[^>]*favicon\.svg/);
+  assert.ok(existsSync('dist/og.png') && existsSync('dist/sitemap-index.xml'));
+});
+
+// --- Task 6: text contrast (WCAG AA 4.5:1) for every text token on both backgrounds, light + dark ---
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const tokenBlocks = () => {
+  const src = readFileSync('src/styles/tokens.css', 'utf8');
+  const dark = src.slice(src.indexOf('prefers-color-scheme: dark'));
+  const light = src.slice(0, src.indexOf('@media'));
+  const read = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+  return { light: read(light), dark: read(dark) };
+};
+test('text tokens meet 4.5:1 contrast in light and dark', () => {
+  for (const [mode, t] of Object.entries(tokenBlocks()))
+    for (const fg of ['text', 'text-soft', 'muted'])
+      for (const bg of ['bg', 'surface'])
+        assert.ok(ratio(t[fg], t[bg]) >= 4.5, `${mode} ${fg} on ${bg}: ${ratio(t[fg], t[bg]).toFixed(2)}`);
 });
