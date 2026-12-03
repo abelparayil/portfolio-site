@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, globSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+// Abel's phone number, built from parts so the number itself never appears in the repo.
+const PHONE = ['6687', '4516'].join('');
 
 // --- helpers: everything is checked against the built site in dist/ ---
 const html = readFileSync('dist/index.html', 'utf8');
@@ -36,7 +40,7 @@ test('tokens', () => {
 });
 
 test('never on the site', () => {
-  for (const bad of [/PHONE_REMOVED/, /PPLIO \d{2,}/, /#\d{3}\b/, /dev\.azure\.com/, /@pplio\.com/,
+  for (const bad of [new RegExp(PHONE), /PPLIO \d{2,}/, /#\d{3}\b/, /dev\.azure\.com/, /@pplio\.com/,
        /abelparayil\.co\b/, /simple-proxy/i, /100DaysOfCode/i, /medicshift\.(com|io|app)/i, /\d[\d,]* PRs?\b/])
     assert.doesNotMatch(text, bad, `found ${bad}`);
 });
@@ -118,4 +122,10 @@ test('text tokens meet 4.5:1 contrast in light and dark', () => {
     for (const fg of ['text', 'text-soft', 'muted'])
       for (const bg of ['bg', 'surface'])
         assert.ok(ratio(t[fg], t[bg]) >= 4.5, `${mode} ${fg} on ${bg}: ${ratio(t[fg], t[bg]).toFixed(2)}`);
+});
+
+// --- Final review: nothing private in files that will be pushed to a public repo ---
+test('phone number is not in any tracked file', () => {
+  const hits = execSync(`git grep -l -I ${PHONE} -- . || true`, { encoding: 'utf8' }).trim();
+  assert.equal(hits, '', `phone number found in: ${hits}`);
 });
