@@ -20,6 +20,17 @@ export interface Role {
   tools: { blurb: string; items: Link[] };
 }
 
+export interface Venture {
+  name: string;
+  role: string;
+  status: 'In development';
+  summary: string;
+  built: string[];
+  engineering: string[];
+  link?: Link;
+  screenshots?: { src: string; alt: string }[];
+}
+
 export interface Profile {
   name: string;
   tagline: string;

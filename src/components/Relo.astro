@@ -1,0 +1,127 @@
+---
+import { relo } from '../data/projects';
+import Section from './Section.astro';
+import ExternalLink from './ExternalLink.astro';
+---
+<Section id="building" label="Currently building">
+  <div class="head">
+    <h3>{relo.name}</h3>
+    <span class="pill">{relo.status}</span>
+  </div>
+  <p class="role">{relo.role}</p>
+  <p class="summary">{relo.summary}</p>
+
+  <figure class="diagram">
+    <svg
+      role="img"
+      aria-label="Relo architecture: web app, admin console and Expo mobile app call a NestJS CQRS API backed by PostgreSQL, with Sentry and Pino for observability"
+      viewBox="0 0 640 230"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+        </marker>
+      </defs>
+      <g class="box">
+        <rect x="10" y="20" width="170" height="44" rx="6" />
+        <rect x="10" y="93" width="170" height="44" rx="6" />
+        <rect x="10" y="166" width="170" height="44" rx="6" />
+        <rect x="245" y="78" width="170" height="74" rx="6" />
+        <rect x="480" y="20" width="150" height="74" rx="6" />
+        <rect x="480" y="136" width="150" height="74" rx="6" />
+      </g>
+      <g class="t">
+        <text x="95" y="47">Web app</text>
+        <text x="95" y="120">Admin console</text>
+        <text x="95" y="193">Mobile app (Expo)</text>
+        <text x="330" y="111">API</text>
+        <text x="330" y="133" class="s">NestJS · CQRS</text>
+        <text x="555" y="53">PostgreSQL</text>
+        <text x="555" y="75" class="s">multi-tenant</text>
+        <text x="555" y="169">Sentry · Pino</text>
+        <text x="555" y="191" class="s">observability</text>
+      </g>
+      <g class="lines" marker-end="url(#arrow)">
+        <path d="M180,42 L243,100" />
+        <path d="M180,115 L243,115" />
+        <path d="M180,188 L243,130" />
+        <path d="M415,105 L478,62" />
+        <path d="M415,125 L478,168" />
+      </g>
+    </svg>
+    <figcaption>How the pieces fit together</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h4 class="sub">What I’ve built</h4>
+      <ul>{relo.built.map((b) => <li>{b}</li>)}</ul>
+    </div>
+    <div>
+      <h4 class="sub">Engineering</h4>
+      <ul>{relo.engineering.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </div>
+
+  {relo.link && (
+    <p class="link"><ExternalLink link={relo.link} /></p>
+  )}
+
+  {relo.screenshots && relo.screenshots.length > 0 && (
+    <div class="shots">
+      {relo.screenshots.map((s) => <img src={s.src} alt={s.alt} loading="lazy" />)}
+    </div>
+  )}
+</Section>
+
+<style>
+  .head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+  h3 { font-size: 1.7rem; }
+  .pill {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    color: var(--text-soft);
+  }
+  .role { margin-top: 0.25rem; color: var(--text-soft); font-size: 0.95rem; }
+  .summary { margin-top: var(--space-2); color: var(--text-soft); }
+
+  .diagram { margin: var(--space-3) 0 0; color: var(--text); }
+  .diagram svg { width: 100%; }
+  .diagram .box rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .diagram .t text {
+    fill: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    text-anchor: middle;
+  }
+  .diagram .t text.s { fill: var(--muted); font-size: 12.5px; }
+  .diagram .lines path { stroke: var(--muted); stroke-width: 1.5; fill: none; color: var(--muted); }
+  figcaption { margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+  .cols {
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-2);
+  }
+  @media (min-width: 640px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+  }
+  .sub {
+    margin-top: var(--space-2);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  ul { margin-top: var(--space-1); color: var(--text-soft); }
+  li + li { margin-top: 0.2rem; }
+  .link { margin-top: var(--space-2); }
+  .shots { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+  .shots img { border: 1px solid var(--line); border-radius: var(--radius); }
+</style>

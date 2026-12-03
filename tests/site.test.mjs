@@ -66,3 +66,16 @@ test('PPLIO experience', () => {
        'PPLIO-API-Payload-Decoder-Verifier', 'PPLIO-Encrypted-Storage-Data-Decryptor'])
     assert.ok(html.includes(`https://abelparayil.github.io/${r}/`), r);
 });
+
+// --- Task 4 ---
+test('Relo', () => {
+  const i = (s) => text.indexOf(s);
+  assert.ok(i('Associate Full Stack Developer') < i('Relo'), 'PPLIO before Relo');
+  assert.match(text, /Founder & sole engineer/);
+  assert.match(text, /In development/);
+  assert.match(text, /nurse scheduling/i);
+  assert.match(html, /<svg[^>]*role="img"[^>]*aria-label="Relo architecture/);
+  const end = text.indexOf('More projects');
+  const reloText = text.slice(text.indexOf('Currently building'), end === -1 ? undefined : end);
+  assert.doesNotMatch(reloText, /customers|users rely|launched|live in/i);
+});
