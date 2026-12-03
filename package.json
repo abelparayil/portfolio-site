@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "og": "node scripts/make-og.mjs",
-    "test": "astro build && node --test \"tests/**/*.test.mjs\""
+    "test": "astro build && node --test \"tests/**/*.test.mjs\"",
+    "resume": "node scripts/make-resume.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

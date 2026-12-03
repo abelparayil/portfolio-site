@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Abel Abraham — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1a1a1a; font: 9.2pt/1.36 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 400; margin: 0; }
+  h1 { font-size: 25pt; line-height: 1.05; }
+  .headline { color: #4a4844; margin-top: 2pt; }
+  .contact { margin-top: 5pt; color: #4a4844; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: #6f6a62; }
+  h2 { font-family: inherit; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: #6f6a62;
+       margin: 8.5pt 0 3.5pt; padding-bottom: 2.5pt; border-bottom: 1px solid #e6e3de; font-weight: 500; }
+  h3 { font-size: 12pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .meta { color: #6f6a62; white-space: nowrap; }
+  .sub { color: #4a4844; }
+  ul { margin: 3pt 0 0; padding-left: 12pt; }
+  li { margin-top: 1.2pt; }
+  p { margin: 0; }
+  .block + .block { margin-top: 4.5pt; }
+  .skills div { margin-top: 1.5pt; }
+  .skills b { font-weight: 600; }
+</style></head>
+<body>
+  <h1>Abel Abraham</h1>
+  <p class="headline">Software Engineer</p>
+  <p class="contact">
+    <span><a href="mailto:abelabr321@gmail.com">abelabr321@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/abel-abraham-b93b61142/">linkedin.com/in/abel-abraham-b93b61142</a></span>
+    <span><a href="https://github.com/abelparayil">github.com/abelparayil</a></span>
+  </p>
+
+  <h2>Summary</h2>
+  <p>Full-stack engineer building production SaaS with ASP.NET Core, Angular and SQL Server. I own features end to end — schema, procedures, APIs, UI and the desktop client — and I’m building Relo, a nurse-scheduling product, on my own.</p>
+
+  <h2>Experience</h2>
+  <div class="block">
+    <div class="row"><h3>PPLIO <span class="sub">— Associate Full Stack Developer</span></h3>
+      <span class="meta">Aug 2024 – Present · Remote</span></div>
+    <ul><li><b>Workspace migration &amp; import:</b> built importers that bring projects, boards and work items in from Jira, ClickUp, Linear, Zoho and YouTrack (API and CSV), with board-type detection, parent/epic linking, user matching and pause/resume.</li><li><b>Workflow automation engine:</b> rule builder UI, new triggers, email actions with token interpolation, monthly run limits and usage metering.</li><li><b>Time claims:</b> shipped a claim-and-approve feature across every layer — SQL schema and procedures, domain rules, API, Angular UI, desktop-client notifications, emails and CSV reports.</li><li><b>Self-serve lifecycle:</b> organisation lifecycle phases, trial and plan activation, grace-period reminders.</li><li>REST APIs across 30+ controllers with CQRS (MediatR); 150+ T-SQL stored procedures for reporting and bulk operations; Redis caching via a custom MediatR pipeline behaviour.</li><li>Real-time notifications with Azure SignalR; Azure AD (Entra ID) auth with role-, subscription- and product-based authorization; a Manifest V3 browser extension for Chrome and Firefox.</li><li>Improved board load speed with team/sprint filtering and indexing; ran releases across five repositories; built internal browser tools for API and data debugging.</li></ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="block">
+    <div class="row"><h3>Relo <span class="sub">— Founder &amp; sole engineer</span></h3>
+      <span class="meta">In development</span></div>
+    <p>Relo is a nurse scheduling and shift handover platform for hospitals and clinics.</p>
+    <ul><li>NestJS and PostgreSQL backend — multi-tenant, CQRS, 40+ feature modules</li><li>Web app and admin console</li><li>Expo mobile app</li><li>Landing site and infrastructure</li><li>Constraint-based shift generation</li><li>JWT access and refresh tokens with role-based access control and rate limiting</li><li>Sentry and Pino for error tracking and structured logging</li><li>Dockerized local development</li></ul>
+  </div>
+  
+  <div class="block">
+    <div class="row"><h3>E-commerce app</h3><span class="meta">Next.js, TypeScript, Redux, Express, Prisma, PostgreSQL (Neon)</span></div>
+    <p>Full-stack store with auth, product browsing and a persistent cart.</p>
+  </div>
+  <div class="block">
+    <div class="row"><h3>Text-with-chai</h3><span class="meta">React, Chakra UI, Node.js, Express, MongoDB, Socket.io</span></div>
+    <p>Real-time chat with one-on-one and group conversations.</p>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skills"><div><b>Languages:</b> C#, TypeScript, JavaScript, SQL (MSSQL, PostgreSQL), MongoDB</div><div><b>Frameworks &amp; libraries:</b> ASP.NET Core, Entity Framework, MediatR / CQRS, Angular, React, Node.js, NestJS, Electron</div><div><b>Cloud &amp; tools:</b> Azure (Entra ID, Functions, SignalR), AWS, Docker, Redis, Cloudflare, Git, CI/CD</div><div><b>Practices:</b> REST API design, SQL stored procedures, Caching, Testing</div></div>
+
+  <h2>Education</h2>
+  
+  <div class="block">
+    <div class="row"><h3>Vellore Institute of Technology</h3><span class="meta">Oct 2020 – Oct 2024</span></div>
+    <p class="sub">B.Tech, Computer Science and Engineering · Bhopal, India</p>
+  </div>
+  <div class="block">
+    <div class="row"><h3>Gulf Indian School</h3><span class="meta">Jun 2018 – Jun 2020</span></div>
+    <p class="sub">Higher Secondary · Kuwait</p>
+  </div>
+</body></html>
