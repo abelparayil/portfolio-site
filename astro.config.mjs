@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // The only place the site's domain lives. Update when the real domain is bought.
 export default defineConfig({
-  site: 'https://abel-abraham.netlify.app',
+  site: 'https://abelparayil.netlify.app',
   integrations: [sitemap()],
 });
