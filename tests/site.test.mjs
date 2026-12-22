@@ -57,7 +57,7 @@ test('never on the site', () => {
 test('hero + contact links', () => {
   assert.match(html, /<h1[^>]*>Abel Abraham<\/h1>/);
   for (const h of ['/Abel_Abraham_Resume.pdf', 'https://github.com/abelparayil',
-       'https://www.linkedin.com/in/abel-abraham-b93b61142/', 'mailto:abelabr321@gmail.com'])
+       'https://www.linkedin.com/in/abelparayil/', 'mailto:abelabr321@gmail.com'])
     assert.ok(html.includes(`href="${h}"`), h);
   assert.ok(existsSync('dist/Abel_Abraham_Resume.pdf'));
 });

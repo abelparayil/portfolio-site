@@ -9,7 +9,7 @@ export const profile: Profile = {
     github: { label: 'GitHub', href: 'https://github.com/abelparayil', external: true },
     linkedin: {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/abel-abraham-b93b61142/',
+      href: 'https://www.linkedin.com/in/abelparayil/',
       external: true,
     },
     email: { label: 'Email', href: 'mailto:abelabr321@gmail.com' },
