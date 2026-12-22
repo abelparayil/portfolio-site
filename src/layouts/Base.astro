@@ -1,6 +1,6 @@
 ---
 import '../styles/tokens.css';
-import '../styles/global.css';
+import '../styles/site.css';
 
 interface Props {
   title: string;
@@ -21,8 +21,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eceef6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d2136" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -39,7 +39,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&display=swap"
     />
   </head>
   <body>

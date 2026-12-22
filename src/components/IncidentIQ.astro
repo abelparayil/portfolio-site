@@ -1,0 +1,46 @@
+---
+import { incidentIq } from '../data/projects';
+import { runs } from '../data/incidentiq-runs';
+import { renderEvidence, renderReport, renderSearches } from '../lib/report';
+import ExternalLink from './ExternalLink.astro';
+
+const first = runs[0];
+---
+<section class="band iq" id="incidentiq">
+  <div class="in">
+    <div class="head">
+      <div>
+        <span class="pill live">{incidentIq.status}</span>
+        <h3 class="pn">{incidentIq.name}</h3>
+      </div>
+      <p>{incidentIq.summary}</p>
+    </div>
+
+    <div class="seg" id="cases" role="group" aria-label="Choose an error">
+      {runs.map((r, i) => <button type="button" data-c={i} aria-pressed={i === 0 ? 'true' : 'false'}>{r.name}</button>)}
+    </div>
+    <div class="panel">
+      <div class="lhs">
+        <span class="lab">Error log</span>
+        <pre id="log">{first.log}</pre>
+        <div class="stg">
+          <span class="lab">Evidence found</span>
+          <ul class="ev" id="ev" set:html={renderEvidence(first, 0)} />
+        </div>
+      </div>
+      <div>
+        <div class="steps" id="tr" set:html={renderSearches(first)} />
+        <div id="rep" aria-live="polite" set:html={renderReport(first, 0)} />
+      </div>
+    </div>
+    <p class="note gap-s">Recorded runs on synthetic data with Gemini, shortened. Select a cause to see what it cites.</p>
+
+    <div class="facts">{incidentIq.facts.map((f) => <div><h4>{f.title}</h4><p>{f.body}</p></div>)}</div>
+    <p class="built"><b>Built with</b> {incidentIq.stack.join(', ')}. {incidentIq.hosting}</p>
+    <div class="row">
+      <ExternalLink link={incidentIq.repo} class="btn" />
+      <ExternalLink link={incidentIq.demo} class="btn" />
+    </div>
+    <p class="note gap-s">The live app asks for an access code. Email me for one. It takes about a minute to wake up.</p>
+  </div>
+</section>

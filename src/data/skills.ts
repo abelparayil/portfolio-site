@@ -1,29 +1,18 @@
 import type { School, SkillGroup } from './types';
 
 export const skillGroups: SkillGroup[] = [
-  { label: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'SQL (MSSQL, PostgreSQL)', 'MongoDB'] },
+  { label: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'Python', 'SQL'] },
+  { label: 'Backend', items: ['ASP.NET Core', 'Entity Framework', 'MediatR', 'Node.js', 'NestJS', 'Flask', 'SQLAlchemy'] },
+  { label: 'Frontend', items: ['Angular', 'React', 'Electron'] },
+  { label: 'AI', items: ['LangGraph', 'retrieval with pgvector', 'Gemini API', 'tool calling', 'evaluation'] },
+  { label: 'Data', items: ['SQL Server', 'PostgreSQL', 'MongoDB', 'Redis'] },
   {
-    label: 'Frameworks & libraries',
-    items: ['ASP.NET Core', 'Entity Framework', 'MediatR / CQRS', 'Angular', 'React', 'Node.js', 'NestJS', 'Electron'],
+    label: 'Cloud and tools',
+    items: ['Azure (Entra ID, Functions, SignalR)', 'AWS', 'Docker', 'Cloudflare', 'Render', 'Git', 'CI/CD'],
   },
-  {
-    label: 'Cloud & tools',
-    items: ['Azure (Entra ID, Functions, SignalR)', 'AWS', 'Docker', 'Redis', 'Cloudflare', 'Git', 'CI/CD'],
-  },
-  { label: 'Practices', items: ['REST API design', 'SQL stored procedures', 'Caching', 'Testing'] },
 ];
 
 export const education: School[] = [
-  {
-    school: 'Vellore Institute of Technology',
-    degree: 'B.Tech, Computer Science and Engineering',
-    period: 'Oct 2020 – Oct 2024',
-    place: 'Bhopal, India',
-  },
-  {
-    school: 'Gulf Indian School',
-    degree: 'Higher Secondary',
-    period: 'Jun 2018 – Jun 2020',
-    place: 'Kuwait',
-  },
+  { school: 'Vellore Institute of Technology, Bhopal', degree: 'B.Tech, Computer Science and Engineering', period: '2020 to 2024' },
+  { school: 'Gulf Indian School, Kuwait', degree: 'Higher Secondary', period: '2018 to 2020' },
 ];

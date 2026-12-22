@@ -1,0 +1,13 @@
+---
+import { profile } from '../data/profile';
+import ExternalLink from './ExternalLink.astro';
+---
+<nav aria-label="Main">
+  <div class="in">
+    <a class="me" href="#top">{profile.name}</a>
+    <a class="sec" href="#pplio">PPLIO</a>
+    <a class="sec" href="#products">Products</a>
+    <a class="sec" href="#skills">Skills</a>
+    <ExternalLink link={profile.links.resume} class="btn" download />
+  </div>
+</nav>

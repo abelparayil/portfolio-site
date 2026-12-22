@@ -1,0 +1,72 @@
+---
+import { pplio } from '../data/experience';
+import ExternalLink from './ExternalLink.astro';
+
+const { migration, automation, timeClaims, lifecycle } = pplio.features;
+const sources = ['Jira', 'ClickUp', 'Linear', 'Zoho', 'YouTrack'];
+const columns = [['New', 3], ['Now', 2], ['Done', 4]] as const;
+---
+<section class="band" id="pplio">
+  <div class="in">
+    <div class="head">
+      <h2>Production work at {pplio.company}</h2>
+      <p class="soft"><b>{pplio.title}, {pplio.period}, {pplio.location.toLowerCase()}.</b> {pplio.intro}</p>
+    </div>
+
+    <div class="grid">
+      <article class="f sky w7">
+        <h3>{migration.title}</h3>
+        <p>{migration.body}</p>
+        <div class="v imp">
+          <ul>{sources.map((s) => <li>{s}</li>)}</ul>
+          <svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d={sources.map((_, i) => `M6 ${20 + i * 40}C60 ${20 + i * 40} 50 100 100 100`).join('')} />
+          </svg>
+          <div class="bd" aria-hidden="true">
+            {columns.map(([name, cards]) => <div>{name}{Array.from({ length: cards }, () => <i />)}</div>)}
+          </div>
+        </div>
+      </article>
+
+      <article class="f co w5">
+        <h3>{automation.title}</h3>
+        <p>{automation.body}</p>
+        <ul class="v rule">
+          <li><b>When</b>an item moves to Done</li>
+          <li><b>If</b>its priority is High</li>
+          <li><b>Then</b>email the reporter, with the item’s details filled in</li>
+        </ul>
+      </article>
+
+      <article class="f ye w5">
+        <h3>{timeClaims.title}</h3>
+        <p>{timeClaims.body}</p>
+        <div class="v">
+          <div class="day"><span>Tracked</span><span class="gap" id="gap">Gap</span><span>Tracked</span></div>
+          <div class="hrs"><span>9:00</span><span>17:00</span></div>
+          <div class="act">
+            <button type="button" class="btn" id="claim">Claim the gap</button>
+            <span id="cs" aria-live="polite">1.5 hours untracked</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="f sky w7">
+        <h3>{lifecycle.title}</h3>
+        <p>{lifecycle.body}</p>
+        <ul class="v life"><li>Sign up</li><li>Trial</li><li>Active plan</li><li>Grace period</li></ul>
+      </article>
+    </div>
+    <p class="note soft gap-s">Drawings and sample data, not product screenshots.</p>
+
+    <div class="nums">
+      {pplio.numbers.map((n) => <div><span class="big">{n.value}</span><span>{n.label}</span></div>)}
+    </div>
+    <ul class="two">{pplio.foundations.map((f) => <li>{f}</li>)}</ul>
+
+    <div class="tools">
+      <h3>Tools I built for the team</h3>
+      <div class="row">{pplio.tools.map((t) => <ExternalLink link={t} />)}</div>
+    </div>
+  </div>
+</section>

@@ -12,44 +12,42 @@ export const pplio: Role = {
   period: 'Aug 2024 – Present',
   location: 'Remote',
   intro:
-    'PPLIO is a SaaS work-management and productivity platform — projects, boards, time tracking and team insights — delivered as a web app, an Angular SPA, an Electron desktop client and Azure Functions services on shared .NET libraries. I work across all of it, and these are features I built end to end.',
-  highlights: [
-    {
-      title: 'Workspace migration & import',
-      body: 'Importers that move a team’s projects, boards and work items in from Jira, ClickUp, Linear, Zoho and YouTrack, by API or CSV — with column and board-type mapping, Scrum vs Kanban detection, parent and epic linking, user matching, pause and resume, and progress emails.',
+    'PPLIO is a work-management platform: a web app, an Electron desktop client and Azure services on shared .NET libraries. I built these features end to end.',
+  features: {
+    migration: {
+      title: 'Workspace migration and import',
+      body: 'Brings a team’s projects, boards and work items across by API or CSV, matching columns, board types, epics and people. Imports can pause and resume.',
     },
-    {
-      title: 'Workflow automation engine',
-      body: 'A rule builder UI with new triggers, email actions with token interpolation, monthly run limits with usage metering, and history purging.',
+    automation: {
+      title: 'Workflow automation',
+      body: 'A rule builder with new triggers, email actions, monthly run limits and usage metering.',
     },
-    {
+    timeClaims: {
       title: 'Time claims',
-      body: 'Employees claim untracked work time and managers review and decide. Built through every layer: SQL schema and procedures, domain rules, API, the Angular timeline and approvals UI, desktop-client notifications, emails, CSV reports, and its effect on utilization and focus scoring.',
+      body: 'People claim untracked work time and managers decide. Try it.',
     },
-    {
+    lifecycle: {
       title: 'Self-serve lifecycle',
-      body: 'Organisation lifecycle phases, trial and plan activation, and grace-period reminders that let teams sign up and upgrade on their own.',
+      body: 'Organisation phases, trial and plan activation, and grace-period reminders, so teams can sign up and upgrade on their own.',
     },
-    {
-      title: 'Performance & platform',
-      body: 'Faster board loading through team and sprint filtering and indexing, search by item number or imported key, and running releases across five repositories.',
-    },
+  },
+  numbers: [
+    { value: '30+', label: 'API controllers' },
+    { value: '150+', label: 'SQL stored procedures' },
+    { value: '5', label: 'repositories released across' },
   ],
   foundations: [
-    'REST APIs across 30+ controllers on ASP.NET Core with CQRS (MediatR)',
-    '150+ T-SQL stored procedures for reporting, insights and bulk operations',
-    'Redis caching through a custom MediatR pipeline behaviour',
-    'Real-time notifications and activity timelines with Azure SignalR',
-    'Azure AD (Entra ID) authentication with role-, subscription- and product-based authorization',
-    'A Manifest V3 browser extension for Chrome and Firefox with idle detection and in-memory caching',
+    'REST APIs on ASP.NET Core with CQRS through MediatR',
+    'Redis caching in a custom MediatR pipeline behaviour',
+    'Real-time notifications and timelines on Azure SignalR',
+    'Entra ID sign-in with role, subscription and product authorization',
+    'Manifest V3 browser extension for Chrome and Firefox',
+    'Faster board loading through team and sprint filtering and indexing',
   ],
-  tools: {
-    blurb: 'Small browser tools I built to speed up the team’s debugging and API work.',
-    items: [
-      tool('MSSQL Statistics Aggregator', 'MSSQL-Statistics-Aggregator'),
-      tool('API Request Creator', 'PPLIO-API-Request-Creator'),
-      tool('API Payload Decoder & Verifier', 'PPLIO-API-Payload-Decoder-Verifier'),
-      tool('Encrypted Storage Decryptor', 'PPLIO-Encrypted-Storage-Data-Decryptor'),
-    ],
-  },
+  tools: [
+    tool('MSSQL Statistics Aggregator', 'MSSQL-Statistics-Aggregator'),
+    tool('API Request Creator', 'PPLIO-API-Request-Creator'),
+    tool('Payload Decoder and Verifier', 'PPLIO-API-Payload-Decoder-Verifier'),
+    tool('Encrypted Storage Decryptor', 'PPLIO-Encrypted-Storage-Data-Decryptor'),
+  ],
 };

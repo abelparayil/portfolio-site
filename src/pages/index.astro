@@ -1,38 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Footer from '../components/Footer.astro';
-import Experience from '../components/Experience.astro';
+import Pplio from '../components/Pplio.astro';
 import Relo from '../components/Relo.astro';
-import Section from '../components/Section.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import IncidentIQ from '../components/IncidentIQ.astro';
 import Skills from '../components/Skills.astro';
-import { otherProjects } from '../data/projects';
+import Footer from '../components/Footer.astro';
 
 const title = 'Abel Abraham — Full-stack engineer';
 const description =
-  'Full-stack engineer building production SaaS with .NET, Angular and TypeScript at PPLIO. Founder of Relo, a nurse-scheduling product in development.';
+  'Full-stack engineer building production SaaS with .NET, Angular and SQL Server at PPLIO, plus Relo and IncidentIQ, products built end to end.';
 ---
 <Base title={title} description={description}>
-  <div class="wrap">
+  <Nav />
+  <main id="top">
     <Hero />
-    <main>
-      <Experience />
-      <Relo />
-      <Section id="projects" label="More projects">
-        <div class="grid">
-          {otherProjects.map((p) => <ProjectCard project={p} />)}
-        </div>
-      </Section>
-      <Skills />
-    </main>
-    <Footer />
-  </div>
+    <Pplio />
+    <Relo />
+    <IncidentIQ />
+    <Skills />
+  </main>
+  <Footer />
 </Base>
 
-<style>
-  .grid { display: grid; gap: var(--space-2); }
-  @media (min-width: 640px) {
-    .grid { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+<script>
+  import '../scripts/demos';
+</script>

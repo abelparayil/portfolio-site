@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, globSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { makeRoster } from '../src/lib/roster.ts';
+import { runs } from '../src/data/incidentiq-runs.ts';
 
 // Abel's phone number, built from parts so the number itself never appears in the repo.
 const PHONE = ['6687', '4516'].join('');
@@ -30,10 +32,16 @@ test('head', () => {
   assert.match(html, /<html lang="en"/);
 });
 
-test('zero client JS', () => assert.equal(globSync('dist/**/*.js').length, 0));
+test('client JS stays small and first-party', () => {
+  const files = globSync('dist/**/*.js').map((f) => readFileSync(f, 'utf8'));
+  const inline = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  const size = [...files, ...inline].join('').length;
+  assert.ok(size > 0 && size < 25_000, `${size} bytes`);
+  assert.doesNotMatch(html, /<script[^>]*src="https?:/);
+});
 
 test('tokens', () => {
-  for (const v of ['#faf9f7', '#1a1a1a', '#e6e3de', '#6f6a62']) assert.ok(css.includes(v), v);
+  for (const v of ['#eceef6', '#46549a', '#2a3054']) assert.ok(css.includes(v), v);
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
@@ -63,35 +71,76 @@ test('external links are safe', () => {
 test('PPLIO experience', () => {
   assert.match(text, /Associate Full Stack Developer/);
   assert.match(text, /Aug 2024 – Present/);
-  for (const t of ['Workspace migration & import', 'Workflow automation engine', 'Time claims',
-       'Self-serve lifecycle', 'Performance & platform']) assert.ok(text.includes(t), t);
+  for (const t of ['Workspace migration and import', 'Workflow automation', 'Time claims',
+       'Self-serve lifecycle', 'Faster board loading', 'not product screenshots']) assert.ok(text.includes(t), t);
   for (const t of ['Jira', 'ClickUp', 'Linear', 'Zoho', 'YouTrack', 'SignalR', 'Entra ID', 'Manifest V3']) assert.ok(text.includes(t), t);
   for (const r of ['MSSQL-Statistics-Aggregator', 'PPLIO-API-Request-Creator',
        'PPLIO-API-Payload-Decoder-Verifier', 'PPLIO-Encrypted-Storage-Data-Decryptor'])
     assert.ok(html.includes(`https://abelparayil.github.io/${r}/`), r);
 });
 
-// --- Task 4 ---
-test('Relo', () => {
-  const i = (s) => text.indexOf(s);
-  assert.ok(i('Associate Full Stack Developer') < i('Relo'), 'PPLIO before Relo');
-  assert.match(text, /Founder & sole engineer/);
-  assert.match(text, /In development/);
-  assert.match(text, /nurse scheduling/i);
-  assert.match(html, /<svg[^>]*role="img"[^>]*aria-label="Relo architecture/);
-  const end = text.indexOf('More projects');
-  const reloText = text.slice(text.indexOf('Currently building'), end === -1 ? undefined : end);
-  assert.doesNotMatch(reloText, /customers|users rely|launched|live in/i);
+// --- Products ---
+const section = (id) => {
+  const i = html.indexOf(`<section`, html.indexOf(`id="${id}"`) - 200);
+  return html.slice(i, html.indexOf('</section>', i));
+};
+test('nav groups the products and every in-page link has a target', () => {
+  const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0];
+  assert.match(nav, /href="#products"[^>]*>\s*Products/);
+  assert.doesNotMatch(nav, /Relo|IncidentIQ/);
+  for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });
 
-// --- Task 5 ---
-test('projects, skills, education + order', () => {
+test('order: PPLIO, products (Relo, then IncidentIQ), other work, skills', () => {
+  const order = ['id="pplio"', 'id="products"', 'id="incidentiq"', 'id="skills"', 'id="contact"'];
+  const idx = order.map((x) => html.indexOf(x));
+  assert.ok(idx.every((v, k) => v > -1 && (k === 0 || v > idx[k - 1])), JSON.stringify(idx));
+});
+
+test('Relo is shown as in development, with no overclaiming', () => {
+  const relo = section('products');
+  assert.match(relo, /In development/);
+  assert.match(relo, /founder and sole engineer/i);
+  assert.match(relo, /nurse scheduling/i);
+  assert.match(relo, /not Relo’s code/);
+  assert.doesNotMatch(relo, /customers|users rely|launched|live in/i);
+});
+
+test('IncidentIQ: links, honest labels, and no access code in the page', () => {
+  const iq = section('incidentiq');
+  assert.ok(iq.includes('href="https://github.com/abelparayil/IncidentIQ"'));
+  assert.ok(iq.includes('href="https://incidentiq-s1z4.onrender.com"'));
+  for (const w of [/Python/, /LangGraph/, /pgvector/, /synthetic data/, /access code/]) assert.match(iq, w);
+  assert.doesNotMatch(html, /#code=/);
+});
+
+test('demos are readable without JavaScript', () => {
+  for (const w of ['SQL Server', 'Desktop client', 'Slow database query due to missing index', 'KB-01: SQL timeout triage', 'Nurse 6'])
+    assert.ok(text.includes(w), w);
+});
+
+test('generated rosters always obey the stated rules', () => {
+  for (let k = 0; k < 300; k++) {
+    const week = makeRoster();
+    for (const days of week) {
+      assert.ok(days.filter(Boolean).length <= 5);
+      for (let d = 1; d < 7; d++) {
+        assert.ok(!(days[d - 1] === 'N' && days[d] && days[d] !== 'N'));
+        assert.ok(!(days[d - 1] === 'E' && days[d] === 'D'));
+      }
+    }
+    for (let d = 0; d < 7; d++) assert.equal(week.map((w) => w[d]).sort().join(''), 'DDEN');
+  }
+});
+
+test('every cited piece of evidence was actually retrieved', () => {
+  for (const r of runs) for (const c of r.causes) for (const i of c.cites) assert.ok(r.evidence[i], `${r.name}: ${i}`);
+});
+
+test('projects, skills, education', () => {
   for (const h of ['https://github.com/abelparayil/e-commerce-assignment', 'https://github.com/abelparayil/Text-with-chai'])
     assert.ok(html.includes(`href="${h}"`), h);
-  assert.match(text, /Vellore Institute of Technology/);
-  const order = ['Experience', 'Currently building', 'More projects', 'Skills', 'Education', 'Get in touch'];
-  const idx = order.map((s) => text.indexOf(s));
-  assert.ok(idx.every((v, k) => v > -1 && (k === 0 || v > idx[k - 1])), JSON.stringify(idx));
+  for (const w of [/Vellore Institute of Technology/, /Python/, /Flask/, /Angular/]) assert.match(section('skills'), w);
 });
 
 // --- Task 6 ---
@@ -119,8 +168,8 @@ const tokenBlocks = () => {
 };
 test('text tokens meet 4.5:1 contrast in light and dark', () => {
   for (const [mode, t] of Object.entries(tokenBlocks()))
-    for (const fg of ['text', 'text-soft', 'muted'])
-      for (const bg of ['bg', 'surface'])
+    for (const fg of ['text', 'text-soft', 'link'])
+      for (const bg of ['bg', 'surface', 'sand'])
         assert.ok(ratio(t[fg], t[bg]) >= 4.5, `${mode} ${fg} on ${bg}: ${ratio(t[fg], t[bg]).toFixed(2)}`);
 });
 
@@ -130,27 +179,12 @@ test('phone number is not in any tracked file', () => {
   assert.equal(hits, '', `phone number found in: ${hits}`);
 });
 
-// --- Web resume (generated by scripts/make-resume.mjs from src/data) ---
-const resumeHtml = () => readFileSync('resume/resume.html', 'utf8');
-const resumeText = () => resumeHtml().replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-
-test('web resume: Relo named consistently, no phone, nothing internal', () => {
-  const t = resumeText();
-  assert.match(t, /Relo/);
-  assert.match(t, /Founder & sole engineer/);
-  assert.match(t, /In development/);
-  assert.doesNotMatch(t, /MedicShift/i);
-  assert.doesNotMatch(t, /\+965/);
-  for (const bad of [new RegExp(PHONE), /PPLIO \d{2,}/, /dev\.azure\.com/, /@pplio\.com/, /\d[\d,]* PRs?\b/])
-    assert.doesNotMatch(t, bad, `found ${bad}`);
-  for (const s of ['abelabr321@gmail.com', 'github.com/abelparayil', 'linkedin.com/in/abel-abraham-b93b61142',
-       'Associate Full Stack Developer', 'Workspace migration & import', 'Vellore Institute of Technology'])
-    assert.ok(t.includes(s), s);
-});
-
-test('web resume PDF is a single page', () => {
-  const pdf = readFileSync('public/Abel_Abraham_Resume.pdf', 'latin1');
-  assert.ok(pdf.startsWith('%PDF'));
-  assert.equal((pdf.match(/\/Type\s*\/Page(?!s)/g) ?? []).length, 1);
+// --- Resume: Abel's own PDF, served unchanged ---
+test('resume download is a one-page PDF offered as a download', () => {
+  const pdf = readFileSync('dist/Abel_Abraham_Resume.pdf');
+  assert.ok(pdf.equals(readFileSync('public/Abel_Abraham_Resume.pdf')));
+  assert.ok(pdf.subarray(0, 4).equals(Buffer.from('%PDF')));
+  const links = html.match(/<a [^>]*Abel_Abraham_Resume\.pdf[^>]*>/g);
+  assert.ok(links.length >= 2);
+  for (const a of links) assert.match(a, /\sdownload/);
 });

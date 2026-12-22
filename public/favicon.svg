@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1a1a1a"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#faf9f7">AA</text>
+  <rect width="64" height="64" rx="14" fill="#eceef6"/>
+  <path d="M8 40 32 28 56 40 32 52Z" fill="#e6cd9b"/>
+  <path d="M8 32 32 20 56 32 32 44Z" fill="#46549a"/>
+  <path d="M8 23 32 11 56 23 32 35Z" fill="#fff" stroke="#46549a" stroke-width="2" stroke-linejoin="round"/>
 </svg>
